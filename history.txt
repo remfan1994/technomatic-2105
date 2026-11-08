@@ -15588,3 +15588,316 @@ The engine already has considerable craft and a coherent direction. The most val
 [1] [Delivered TECHNOMATIC 2105 source project](https://chatgpt.com/library?file_id=libfile_0112d22b26f881919663315da330a57f&account_id=6885a0d3-3a57-4a29-b5b9-45743b45f56b). The principal evidence is in `MusicEngine.cpp` and `MusicEngine.h`. The full review maps each finding to the relevant functions and source locations.
 
 [2] [Complete music-generation review and methods](https://chatgpt.com/library?file_id=libfile_836ab1b906b88191b7e23bfd2df10bd9&account_id=6885a0d3-3a57-4a29-b5b9-45743b45f56b). Appendix R1 documents the fresh 2,048-seed survey; R2 identifies the current musical audit and historical comparison; R3 documents the new slow-phrase boundary probes.
+
+
+
+remfan1994: Then you shall now deploy yourself to work on Technomatic v33.  It should incorporate the changes you prescribed in your report.
+
+
+chatgpt:  TECHNOMATIC 2105 v0.30.3 is complete at the source level.
+
+technomatic_2105_android_project_v30_3.zip[Download TECHNOMATIC 2105 v30.3 source](sandbox:/workspace/scratch/93254bfec215/deliverables_v30_3/technomatic_2105_android_project_v30_3.zip)
+
+:chatgpt-content-reference{index="2"}[Release notes](sandbox:/workspace/scratch/93254bfec215/deliverables_v30_3/technomatic_2105_v30_3_release_notes.txt)
+
+:chatgpt-content-reference{index="3"}[Full validation report](sandbox:/workspace/scratch/93254bfec215/deliverables_v30_3/technomatic_2105_v30_3_validation.txt)
+
+The source archive passed its ZIP integrity check and is also saved in your Library.
+
+## The two generation styles
+
+v30.3 now has the distinction you specified.
+
+`pre33`
+
+This is the established v30.2 musical-generation style. It remains in the generator because it has its own identity and sounds good.
+
+For ordinary non-slow music, I made preservation unusually strict: I compared the forced pre33 branch against the actual delivered v30.2 engine. Across the 96-seed comparison set, 70 seeds were non-slow, and all 70 produced sample-exact matching PCM.
+
+So this is not an approximation of v30.2's musical style. The old generation architecture is genuinely retained.
+
+`33+`
+
+This is the evolved v30.3 generation style. It uses the same underlying TECHNOMATIC musical vocabulary, instruments, themes, ensemble limits, and 48-candidate quality search, but develops the music differently at larger scales.
+
+A new composition deterministically receives one style or the other, with approximately equal opportunity. It does not switch styles in the middle of the same track.
+
+The style is also stored in the regeneration recipe. A track that was generated as pre33 stays pre33 when reloaded; a 33+ track stays 33+.
+
+Existing complete pre-v30.3 recipes are treated as pre33. A bare seed entered in v30.3 uses the new deterministic two-style selection.
+
+## The slow-music fix applies to both
+
+As requested, slow continuity is not considered part of the style distinction.
+
+Both pre33 slow music and 33+ slow music now carry register context across phrase boundaries.
+
+Previously the generator could make a carefully connected phrase and then effectively forget where that phrase ended when the next bar started. That was responsible for occasional large register jumps that were not necessarily justified by harmony or musical intention.
+
+The new survey found:
+
+```text
+pre33 slow:
+  3,470 adjacent same-voice phrase boundaries
+  maximum jump: 12 semitones
+
+33+ slow:
+  3,020 adjacent same-voice phrase boundaries
+  maximum jump: 12 semitones
+```
+
+No tested same-voice slow boundary exceeded an octave.
+
+The correction does not make the two slow styles the same. Same-seed pre33 slow and 33+ slow remain formally different and produce different PCM.
+
+## What 33+ does differently
+
+The most important difference is larger musical form.
+
+The old style has a recognizable recurring rhetorical shape. That was one of the strengths I identified in the review, but also one reason long listening could eventually reveal the generator's architecture.
+
+I preserved that in pre33.
+
+33+ instead has six long-form argument structures. They can produce such relationships as:
+
+- the familiar return and resolution;
+- delayed arrival;
+- a summit followed by reopening;
+- a cycle that remains suspended;
+- release followed by reflection;
+- an ending developed through additional exchange between voices.
+
+These are not six canned songs or six stored passages. They determine how generated phrases relate over a longer span.
+
+I tested 256 seeds specifically for this distinction.
+
+```text
+pre33:
+  maximum distinct terminal 3-phrase forms
+  within one composition: 1
+
+33+:
+  minimum distinct terminal 3-phrase forms
+  within one composition: 6
+
+33+ mean:
+  7.99609 distinct terminal forms
+```
+
+That is the contrast I wanted: pre33 retains its familiar musical architecture, while 33+ can make a less predictable larger argument.
+
+## Phrase continuity in 33+
+
+The cross-bar idea goes further in 33+.
+
+For pre33, I avoided altering non-slow music because that would compromise the preservation of the v30.2 style.
+
+For 33+, relaxed, driving, and intense music can also carry phrase/register context over bar boundaries.
+
+A bar therefore does not always behave like a completely new musical sentence.
+
+A thought can continue.
+
+An answer can feel related to the position from which the question ended.
+
+A passage can cross the bar line without artificially starting over from a fresh register decision.
+
+That should particularly help the music feel less like a sequence of individually good one-bar ideas and more like sustained musical thought.
+
+## Harmony in 33+
+
+The v30.2/pre33 harmony normally carries its selected inversion along with the harmonic root.
+
+That provides consistency, so I left it alone in pre33.
+
+33+ now examines equivalent octave placements for the voices and prefers movement that keeps successive chord voices reasonably close to where they already were.
+
+The measured comparison was:
+
+```text
+average chord-voice movement:
+
+pre33: 2.98717
+33+:   2.63268
+```
+
+33+ was non-worse in 28 of the 32 focused comparison cases.
+
+It does not add harmony voices to achieve this. It moves the existing voices more intelligently.
+
+The intention is not "everything must move by the smallest possible interval." Large harmonic movement remains possible. The improvement is that an unnecessary jump should no longer happen simply because a fixed inversion was mechanically transported elsewhere.
+
+## Answers now differ in manner as well as notes
+
+The review also found that supporting voices could answer the principal voice with different pitches and timbres, but much of their articulation personality was still shared.
+
+33+ gives supporting/answer voices stable deterministic articulation personalities.
+
+That means an answer can differ through qualities such as attack, release, glide, or vibrato behavior rather than being mainly "the related phrase played with another waveform."
+
+This does not increase the number of instruments.
+
+It also does not reintroduce the volume behavior you previously removed. There are no new master-volume swells, section-volume dips, automatic gain riding, or kick ducking.
+
+The relationship is created by musical articulation.
+
+## The old style remains musically valuable
+
+I specifically did not turn pre33 into a "legacy compatibility mode."
+
+It remains a normal generation style.
+
+That distinction matters.
+
+The more regular architecture of pre33 can make its thematic return especially intelligible. Its question, development, arrival, and release structure has a recognizable quality. The fact that 33+ can make more complicated arguments does not make that inherently superior in every composition.
+
+The diversity comes from having both.
+
+A simpler formal grammar can sometimes make an unusually good motif more powerful because the listener understands its return very clearly.
+
+A 33+ piece can instead derive its power from what happens between the statement and eventual return.
+
+That is the sort of contrast I think serves TECHNOMATIC better than simply replacing the old generator every time we develop something new.
+
+## Existing musical strengths retained
+
+The update preserves:
+
+```text
+48-candidate composition search
+
+32 lead synthesis models
+20 bass models
+18 harmony models
+12 percussion-kit families
+
+existing per-song ensemble limits
+
+recognizable theme recall
+
+derived answers and motif transformations
+
+Counterweight
+Pocket Exchange
+Held Question
+Confluence
+Open Release
+
+bounded percussion evolution
+
+continuing improvisation
+
+slow / relaxed / driving / intense intentions
+
+existing scale and tonal grammar
+```
+
+The release does not solve musical diversity by adding more simultaneous instruments.
+
+The same bounded ensemble has more ways to converse.
+
+## Volume work is untouched
+
+I compared the actual output-stage source between v30.2 and v30.3.
+
+They are byte-for-byte identical.
+
+```text
+SHA-256:
+a576f6157b30e16bd1ab4d4e393854e6ccf7706fdae138d8229cba14fb968294
+```
+
+The v30.2 settings remain:
+
+```text
+fixed gain: 1.75
+peak knee: 0.40
+digital ceiling: 1.0
+```
+
+The complete fixed-output regression also passed all 62 checks.
+
+So v30.3 should not undo the volume improvements we just worked through.
+
+## Validation
+
+The full native musical validation passed:
+
+```text
+75 / 75 checks
+```
+
+I then compiled the same validator with AddressSanitizer and UndefinedBehaviorSanitizer.
+
+```text
+ASan: passed
+UBSan: passed
+75 / 75 checks
+```
+
+Other relevant results:
+
+```text
+AudioEngine control tests:
+93 passed
+
+edited recipe/regeneration tests:
+12,582 passed
+
+successive recipe reloads:
+144
+
+exact float PCM samples compared:
+23,040,000
+
+fixed-output tests:
+62 passed
+
+accelerated drum mutations:
+800,000 passed
+
+continuous-generation render:
+3 minutes passed
+
+candidate search:
+all 48 candidates retained
+```
+
+The existing foreground development improvements also survived the new architecture.
+
+The current audit still found substantially more foreground variation than the older repetitive generator, while preserving theme recall.
+
+## Version and build configuration
+
+The project is now:
+
+```text
+Technomatic 2105
+versionName: 0.30.3
+versionCode: 45
+package: vip.thatiam.technomatic2105
+```
+
+Your NDK requirement remains exactly:
+
+```text
+30.0.14904198
+```
+
+The shared project does not hard-code your home directory, but it remains compatible with your installation at:
+
+```text
+/home/tutan/Android/Sdk/ndk/30.0.14904198
+```
+
+## One limitation of this delivery
+
+I did not produce an APK this time.
+
+The Android SDK/Gradle/NDK build cache that was available when I built v30.2 is no longer present in this execution environment, and this container cannot currently download the missing Android build toolchain.
+
+I did not substitute another NDK or weaken the configuration just to produce an APK.
+
+The native engine itself was compiled extensively and passed the tests above. The remaining step is the Android integration build on your existing development setup with NDK `30.0.14904198`.
+
+So the important part of v30.3 - the new music engine - is implemented and validated, while the final Android APK build remains to be performed from this source on your machine. 
