@@ -1,0 +1,48 @@
+TECHNOMATIC 2105 v0.30.3
+
+This is a music-generation release.
+
+Two generation styles now coexist:
+
+pre33
+  Preserves the established v0.30.2 musical architecture as an intentional
+  contrasting style. Non-slow pre33 was regression-compared against the
+  delivered v0.30.2 engine and retained sample-exact behavior in the paired
+  seed set.
+
+33+
+  Keeps the same thematic vocabulary, candidate search, instrument catalogue
+  and ensemble bounds, while adding six longer argument shapes, smoother
+  chord-to-chord voice leading, cross-bar phrase continuity and more distinct
+  articulation for answering voices.
+
+Shared slow correction
+  Both pre33 and 33+ slow music carry register context across phrase boundaries.
+  This is treated as an accuracy correction rather than a style change.
+
+Style choice
+  A new seed deterministically chooses pre33 or 33+ with approximately equal
+  opportunity. The selected style is part of the saved regeneration recipe, so
+  loading the track cannot silently switch its generation style. Complete
+  pre-v0.30.3 recipes are pinned to pre33. A bare seed entered under v0.30.3
+  uses the current deterministic style choice.
+
+Preserved
+  - v0.30.2 fixed output treatment
+  - no automatic master/section volume modulation
+  - 48-candidate composition search
+  - existing instrument catalogue and per-song ensemble limits
+  - theme recall and continuing improvisation
+  - latest-20 history behavior
+  - retired Channels behavior
+  - NDK 30.0.14904198 pin
+
+Validation
+  Full native validation passed 75 checks and also passed ASan/UBSan.
+  AudioEngine controls passed 93 checks.
+  Edited recipes passed 12,582 checks with 23,040,000 float samples compared.
+  Fixed-output regression passed 62 checks.
+
+A fresh Android APK was not produced in this environment because the Android
+SDK/Gradle cache is unavailable here and cannot be downloaded by the execution
+container. The source remains configured for the owner's exact NDK.

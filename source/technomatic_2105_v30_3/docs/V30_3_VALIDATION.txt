@@ -1,0 +1,98 @@
+TECHNOMATIC 2105 v0.30.3 MUSIC-GENERATION VALIDATION
+=====================================================
+
+Scope
+-----
+This release adds two coexisting generation styles while preserving the v0.30.2
+output stage and ensemble bounds:
+
+  pre33  - the established v0.30.2 musical architecture
+  33+    - the evolved v0.30.3 long-form architecture
+
+The slow cross-bar continuity correction is shared by both styles because it is
+an accuracy correction rather than a style distinction.
+
+Key preservation evidence
+-------------------------
+- The delivered v0.30.2 engine and the forced pre33 branch were compared at the
+  PCM level over 96 seeds. All 70 non-slow seeds in that set were sample-exact.
+  Slow seeds are intentionally exempt because both styles receive the shared
+  slow continuity correction.
+- Candidate selection and support-role count remain unchanged by style choice.
+- The 48-candidate composition search remains enabled.
+- OutputStage.h is byte-identical to the delivered v0.30.2 source:
+    SHA-256 a576f6157b30e16bd1ab4d4e393854e6ccf7706fdae138d8229cba14fb968294
+- Fixed-output regression: 62 checks passed; gain remains 1.75, knee 0.40,
+  ceiling 1.0, with no master/section volume riding reintroduced.
+
+Shared slow correction
+----------------------
+A focused survey of same-owner adjacent foreground phrase boundaries found:
+
+  pre33 slow: eligible boundaries 3470, maximum jump 12 semitones
+  33+ slow:   eligible boundaries 3020, maximum jump 12 semitones
+
+No surveyed same-owner slow boundary exceeded one octave after the repair.
+Both styles remain formally and PCM-distinct for the same slow seed.
+
+33+ long-form development
+-------------------------
+The 33+ style has six generated argument shapes rather than always closing each
+cycle with one terminal sequence. A 256-seed terminal-form survey found:
+
+  pre33 maximum distinct terminal three-phrase shapes per composition: 1
+  33+ minimum distinct terminal three-phrase shapes per composition: 6
+  33+ mean distinct terminal three-phrase shapes: 7.99609
+
+This preserves the established pre33 rhetorical identity while giving 33+ a
+meaningfully different larger-scale grammar.
+
+33+ harmony and articulation
+----------------------------
+- Average measured chord-voice travel in the focused comparison:
+    pre33: 2.98717 semitone-units per compared voice movement
+    33+:   2.63268
+  33+ was non-worse in 28 of 32 comparison cases.
+- 33+ supporting/answer voices receive stable deterministic articulation
+  personalities without changing whole-mix or section volume.
+- 33+ can carry phrase/register context across bar boundaries at all tempo
+  intentions; non-slow pre33 keeps the established behavior.
+
+Full native validation
+----------------------
+The full host native validator passed 75 checks, including:
+- substantial populations of both generation styles
+- all four tempo intentions
+- shared slow continuity correction
+- preserved theme recall and tonal/range checks
+- ensemble/support bounds
+- instrument catalogue reach
+- foreground development/anti-repetition audits
+- exact recipe reconstruction checks
+- 800,000 accelerated drum mutations
+- three-minute continuous playback without automatic track replacement
+- 48-candidate search preservation
+
+The same full validator also passed under AddressSanitizer and
+UndefinedBehaviorSanitizer with no sanitizer errors.
+
+Additional host regression suites
+---------------------------------
+- AudioEngine control suite: 93 checks passed.
+- Edited-recipe suite: 12,582 checks passed; 23,040,000 float samples compared
+  exactly across the exercised reload cases.
+- Fixed-output suite: 62 checks passed.
+
+The metadata/export harness was started but exceeded the available execution
+window in this environment. v0.30.3 does not change that subsystem; no failure
+was observed before timeout. The music engine, audio controls, recipe replay,
+and fixed-output paths completed their dedicated validation.
+
+Android build status
+--------------------
+The source remains pinned to NDK 30.0.14904198 and compileSdk/targetSdk 33.
+A fresh Android Gradle/APK build was not rerun in this execution environment
+because its previous Android SDK/Gradle cache is no longer present and the
+container cannot download the toolchain. This is an environment limitation,
+not a reported Android compiler failure. Build the project with the owner's
+existing Android SDK/NDK installation for the final APK integration check.

@@ -1,0 +1,147 @@
+Categories:
+  - Multimedia
+License: Apache-2.0
+AuthorName: Technomatic 2105 contributors
+WebSite: https://github.com/r94/technomatic-2105
+SourceCode: https://github.com/r94/technomatic-2105
+IssueTracker: https://github.com/r94/technomatic-2105/issues
+Changelog: https://github.com/r94/technomatic-2105/releases
+
+AutoName: Technomatic 2105
+Summary: Procedural electronic music generator for Android
+Description: |-
+    Technomatic 2105 generates original synthetic music directly on your Android device.
+
+    One composition develops indefinitely until you explicitly choose another seed. Recognizable themes, complementary statements and answers, rhythmic variation and generated arrivals keep the music related as it develops. Slow, relaxed, driving and intense music all come from the same generator.
+
+    Version 30 expands the available instrument vocabulary while preserving version 29's ensemble roles and per-song support-count rule. A fixed instrument palette is chosen for each composition from a larger catalogue of bass, lead, harmony and percussion synthesis families. No sound files, sample packs or commercial patches are loaded.
+
+    Version 30.2 increases average output loudness with a stronger fixed calibration. It preserves version 30.1's removal of automatic whole-mix ducking, gain riding and volume fades. Android's media volume stays under the listener's control. Live playback and exports share the same output treatment.
+
+    Version 0.30.3 keeps two generation styles in the automatic pool. pre33 preserves the established v30.2 musical architecture, while 33+ adds varied long-form arguments, chord voice-leading, cross-bar phrase continuity and more distinct answer articulation. Both slow styles share the cross-bar accuracy repair while remaining musically distinct.
+
+    Channels are discontinued. The full generator is available without a named-channel selector. Old channel preferences cannot narrow the music or reactivate a retired profile.
+
+    Phrase planning coordinates theme recall, development, foreground exchanges and arrivals. New musical devices alter relationships between existing voices and phrases. Slow compositions receive attention to register, phrase continuity and cadence spacing. The engine retains v29's intentional rests and bounded drum development.
+
+    The main player includes Start/Stop, elapsed time, Previous/Restart/Next, and a latest-20 listing with seed and listened duration. Advanced provides seed loading, Start/End timeline export to OGG or FLAC, and a separate metadata editor. Export is independent of live playback.
+
+    OGG and FLAC embed metadata inside the actual audio file, including the seed, engine version, user notes, export interval and full regeneration recipe. The automatic seed identity is ready when the Metadata Editor opens. Existing user metadata remains editable.
+
+    Public Music export requires Android 10 or newer; playback supports Android 8 or newer.
+
+    Privacy and freedom properties:
+
+    * no Internet permission
+    * no accounts
+    * no advertising SDKs
+    * no analytics
+    * no trackers
+    * no external sound assets
+    * no sample packs
+    * all music synthesized locally
+    * no background hiss beds, noise/zap effects or delay processing
+
+RepoType: git
+Repo: https://github.com/r94/technomatic-2105.git
+
+Builds:
+  - versionName: 0.30.3
+    versionCode: 45
+    commit: v0.30.3
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.30.3"
+
+  - versionName: 0.30.2
+    versionCode: 44
+    commit: v0.30.2
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.30.2"
+
+  - versionName: 0.30.1
+    versionCode: 43
+    commit: v0.30.1
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.30.1"
+
+  - versionName: 0.30.0
+    versionCode: 42
+    commit: v0.30.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.30.0"
+
+  - versionName: 0.29.0
+    versionCode: 41
+    commit: v0.29.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.29.0"
+
+  - versionName: 0.28.0
+    versionCode: 40
+    commit: v0.28.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.28.0"
+
+  - versionName: 0.27.0
+    versionCode: 39
+    commit: v0.27.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.27.0"
+
+  - versionName: 0.26.0
+    versionCode: 38
+    commit: v0.26.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.26.0"
+
+  - versionName: 0.25.0
+    versionCode: 37
+    commit: v0.25.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.25.0"
+
+  - versionName: 0.24.0
+    versionCode: 36
+    commit: v0.24.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.24.0"
+
+  - versionName: 0.23.1
+    versionCode: 35
+    commit: v0.23.1
+    subdir: .
+    gradle:
+      - yes
+    prebuild: echo "F-Droid build for Technomatic 2105 0.23.1"
+
+  - versionName: 0.22.0
+    versionCode: 33
+    commit: v0.22.0
+    subdir: .
+    gradle:
+      - yes
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags
+CurrentVersion: 0.30.3
+CurrentVersionCode: 45
